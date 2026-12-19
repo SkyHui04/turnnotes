@@ -1,0 +1,28 @@
+@layer components {
+  .file-picker { @apply relative flex min-h-14 flex-col justify-center border-dashed; }
+  .file-picker[data-dragging='true']:not(:has(:disabled)) { @apply border-teal-700 bg-teal-50; }
+  .file-picker > input[type='file'] { @apply absolute inset-0 h-full w-full cursor-pointer opacity-0; }
+  .file-picker > input[type='file']:disabled { @apply cursor-not-allowed file:cursor-not-allowed; }
+  .icon-control { @apply inline-flex size-9 items-center justify-center p-0; }
+  .icon-action { @apply relative; }
+  span.icon-action { @apply inline-flex; }
+  .icon-action:has(> button:disabled) { @apply cursor-not-allowed; }
+  .icon-action > button:disabled { @apply pointer-events-none; }
+  .icon-tooltip {
+    @apply pointer-events-none invisible absolute bottom-full left-0 z-30 mb-2 whitespace-nowrap rounded-md bg-slate-900 px-2 py-1 text-xs text-white shadow-md;
+  }
+  .icon-action:hover > .icon-tooltip,
+  .icon-action:has(:focus-visible) > .icon-tooltip,
+  .icon-action:focus-visible > .icon-tooltip { @apply visible; }
+  .danger-action { @apply border-red-200 text-red-700 hover:bg-red-50; }
+  .resize-handle { @apply relative touch-none select-none rounded focus-visible:outline-2 focus-visible:outline-teal-700; }
+  .resize-handle::after { content: ''; @apply absolute rounded-full bg-slate-300; }
+  .resize-handle:not([aria-disabled='true']):hover::after,
+  .resize-handle:focus-visible::after { @apply bg-teal-600; }
+  .resize-handle[aria-disabled='true'] { @apply cursor-not-allowed opacity-50; }
+  .resize-x { @apply hidden h-full min-h-24 cursor-col-resize self-stretch; }
+  .resize-x::after { @apply inset-y-3 left-[5px] w-1; }
+  .resize-y { @apply absolute inset-x-0 bottom-0 z-[1] h-2 cursor-row-resize; }
+  .resize-y::after { @apply left-1/2 top-[5px] h-0.5 w-8 -translate-x-1/2; }
+  .resize-y:hover::after, .resize-y:focus-visible::after { @apply inset-x-0 w-auto translate-x-0; }
+}

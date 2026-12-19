@@ -1,0 +1,52 @@
+@layer components {
+  .transcript-table th { @apply sticky top-0 z-10 bg-slate-100 px-3 py-2 text-sm font-semibold; }
+  .transcript-table td { @apply border-t border-slate-200 px-3 py-2 align-top; }
+  .line-field { position: relative; }
+  .line-field textarea, .field-size, .segment-text {
+    @apply block border px-2 py-1 text-sm leading-5;
+    overflow-wrap: anywhere;
+  }
+  .line-field textarea {
+    @apply absolute inset-x-3 inset-y-2 resize-none overflow-y-auto;
+    width: calc(100% - 1.5rem);
+    height: calc(100% - 1rem);
+  }
+  .field-size, .segment-text {
+    @apply whitespace-pre-wrap border-transparent;
+    min-height: 32px;
+    max-height: 400px;
+    contain: inline-size;
+  }
+  .field-size { @apply invisible overflow-hidden; }
+  .segment-text { @apply overflow-y-auto; }
+  .transcript-management { @apply flex min-w-0 flex-col gap-3; }
+  .transcript-management input { @apply min-w-0 w-full; }
+  .row-actions .icon-action:nth-child(n+4) .icon-tooltip { @apply right-0 left-auto; }
+  .selected-row { @apply bg-teal-50; }
+  .transcript-table tr[aria-selected='false'] { @apply cursor-pointer focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-teal-700; }
+  .transcript-table[data-dragging] tbody tr,
+  .transcript-table[data-dragging] .row-grabber:not(:disabled) { @apply cursor-grabbing; }
+  .transcript-table td.anchor-cell { @apply border-l-4 border-l-teal-600 bg-slate-50/60; }
+  .playing-line > td { @apply bg-teal-200; }
+  .playing-line textarea { @apply bg-teal-50; }
+  .dragged-row { @apply opacity-45; }
+  .drop-before > td { box-shadow: inset 0 3px #0f766e; }
+  .drop-after > td { box-shadow: inset 0 -3px #0f766e; }
+  .anchor-stepper { @apply inline-flex items-stretch overflow-visible rounded-md border border-slate-300 bg-white; }
+  .anchor-controls .icon-control, .line-jump .icon-control { @apply w-auto px-2 py-0; }
+  .anchor-controls .icon-control { @apply h-auto; }
+  .line-jump .icon-control { @apply h-8; }
+  .anchor-controls .icon-tooltip, .line-jump .icon-tooltip { @apply top-1/2 right-auto bottom-auto left-full mb-0 ml-2 -translate-y-1/2; }
+  .anchor-stepper button { @apply rounded-none border-0 border-l border-slate-300 px-2 py-1; }
+  .anchor-value { @apply px-2 py-1 font-mono text-sm tabular-nums focus-visible:outline-2 focus-visible:outline-teal-700; }
+  .anchor-value[aria-invalid='true'] { @apply text-amber-900; }
+  .transcript-table .row-handles { @apply w-10 min-w-10 px-1; }
+  th.speaker-column { @apply w-px whitespace-nowrap; }
+  .speaker-column select { @apply block h-8 max-w-48 text-ellipsis; }
+  .content-row { position: relative; }
+  .row-grabber { @apply inline-flex h-6 cursor-grab items-center border-0 bg-slate-100 px-1.5 py-px text-slate-600 active:cursor-grabbing; }
+}
+
+@layer utilities {
+  .anchor-value[aria-disabled='true'] { @apply cursor-not-allowed bg-slate-200 text-slate-600; }
+}

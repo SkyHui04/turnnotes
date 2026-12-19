@@ -1,0 +1,7 @@
+[
+  {"source": "↑ *hello* (.) <u>world</u> **now** ↓", "plain": "↑ hello (.) world now ↓"},
+  {"source": "[overlap](.) >fast< <slow> _quiet_", "plain": "[overlap](.) >fast< <slow> quiet"},
+  {"source": "*first  \n  second*", "plain": "first  \n  second"},
+  {"source": "<img src=x> <u onclick='x'>text</u> <u>unclosed", "plain": "<img src=x> <u onclick='x'>text</u> <u>unclosed"},
+  {"source": "\\*literal\\* \\<u>text</u> &lt;", "plain": "*literal* <u>text</u> &lt;"}
+]

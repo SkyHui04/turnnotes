@@ -1,0 +1,23 @@
+@layer components {
+  .workspace { @apply mx-auto max-w-[112rem] space-y-5 px-4 py-6 sm:px-7; }
+  .workspace-layout { @apply grid min-w-0 items-start gap-4; }
+  .workspace-nav { @apply rounded-xl border border-slate-200 bg-slate-50 p-2; }
+  .workspace-tabs { @apply flex flex-wrap gap-1; }
+  .workspace-tabs button { @apply border-transparent bg-transparent text-left; }
+  .workspace-tabs button:hover { @apply bg-slate-200; }
+  .workspace-tabs button[aria-selected='true'] { @apply border-teal-200 bg-teal-100 font-semibold text-teal-950; }
+  .workspace-tabs button[aria-selected='true']:hover { @apply bg-teal-200; }
+  .app-header { @apply items-center py-2; }
+  .eyebrow { @apply text-xs font-semibold tracking-widest text-teal-800 uppercase; }
+  .editor-split { @apply flex min-w-0 flex-col gap-3; }
+  @media (min-width: 40rem) {
+    .app-header .icon-tooltip { @apply right-0 left-auto; }
+  }
+  @media (min-width: 70rem) {
+    .workspace-layout { grid-template-columns: 12rem minmax(0, 1fr); }
+    .workspace-nav { @apply sticky top-4; }
+    .workspace-tabs { @apply flex-col; }
+    .editor-split { @apply grid items-start gap-0; grid-template-columns: minmax(0, var(--media-width)) 14px minmax(0, 1fr); }
+    .editor-split .resize-x { display: block; }
+  }
+}
