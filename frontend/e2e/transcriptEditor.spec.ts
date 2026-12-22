@@ -19,3 +19,22 @@ test('clicking the JTS tilde wraps and retains the speech selection', async ({ p
   await speech.press('Escape')
   await expect(page.getByRole('cell', { name: 'before ~text~ after', exact: true })).toBeVisible()
 })
+
+test('copying the table includes the active row as text and HTML', async ({ context, page }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write'])
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Insert line' }).click()
+  await page.getByRole('textbox', { name: 'Segment content for row 1' }).fill('Current segment text')
+
+  await page.getByRole('button', { name: 'Copy table' }).click()
+
+  await expect.poll(() => page.evaluate(() => navigator.clipboard.readText()))
+    .toBe('Speaker\tSegment content\n\tCurrent segment text')
+  const html = await page.evaluate(async () => {
+    const [item] = await navigator.clipboard.read()
+    return (await item.getType('text/html')).text()
+  })
+  expect(html).toContain('<table')
+  expect(html).toContain('Current segment text')
+  expect(html).not.toMatch(/<(textarea|select|button)\b/)
+})

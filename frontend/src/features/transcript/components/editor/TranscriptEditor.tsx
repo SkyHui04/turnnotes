@@ -1,4 +1,4 @@
-import { useMemo, useState, type KeyboardEvent } from 'react'
+import { useMemo, useRef, useState, type KeyboardEvent } from 'react'
 import { anchorTimestampAtInsertion, getAnchorLayout, stepAnchor } from '../../model/anchors'
 import { combineTranscriptLines, makeLine, splitTranscriptLine } from '../../model/rowEdits'
 import { moveTimelineLine } from '../../model/timeline'
@@ -11,6 +11,7 @@ import TranscriptTable from './table/TranscriptTable'
 import TranscriptToolbar from './toolbar/TranscriptToolbar'
 import type { TranscriptView } from './toolbar/TranscriptViewToggle'
 import TranscriptEditorHeader from './TranscriptEditorHeader'
+import { handleCopyTable } from './util/handleCopyTable'
 
 type Props = {
   transcript: EditTranscript
@@ -39,6 +40,7 @@ export default function TranscriptEditor({ transcript, columns, onChange, onSeek
   const { anchors, bounds, hasConflicts } = useMemo(() => getAnchorLayout(rows, duration), [rows, duration])
   const textEditing = useTranscriptTextEditing({ rows, selectedId, locked, updateRow, onSplit: splitLine, onFeedback: setFeedback })
   const fieldEraser = useTranscriptFieldEraser(activeLine, locked, updateRow)
+  const tableRef = useRef<HTMLTableElement>(null)
 
   function clearSelectionOnEscape(event: KeyboardEvent<HTMLElement>) {
     if (event.key !== 'Escape' || event.defaultPrevented || event.nativeEvent.isComposing || !selectedId) return
@@ -117,6 +119,17 @@ export default function TranscriptEditor({ transcript, columns, onChange, onSeek
     }
   }
 
+  async function copyTable() {
+    const table = tableRef.current
+    if (!table) return
+    setFeedback('')
+    try {
+      await handleCopyTable(table)
+    } catch {
+      setFeedback('Could not copy the table. Check whether your browser allows clipboard access.')
+    }
+  }
+
   return (
     <section className="panel min-w-0" aria-labelledby="editor-title" onKeyDown={clearSelectionOnEscape}
       onFocus={fieldEraser.onFocus} onBlur={fieldEraser.onBlur}>
@@ -129,7 +142,8 @@ export default function TranscriptEditor({ transcript, columns, onChange, onSeek
         }} onCombine={combine} onDelete={deleteSelected} canErase={fieldEraser.canErase} onErase={fieldEraser.erase}
         symbolsOpen={symbolsOpen} formatOpen={formatOpen && !!activeLine}
         onToggleSymbols={() => setSymbolsOpen((open) => !open)}
-        onToggleFormat={() => setFormatOpen((open) => !open)} />
+        onToggleFormat={() => setFormatOpen((open) => !open)}
+        canCopy={(timeline ? rows.length : rows.length - anchors.length) > 0} onCopy={() => void copyTable()} />
 
       {symbolsOpen && <JtsSymbols disabled={locked || !activeLine} onInsert={(symbol) => {
         if (activeLine) textEditing.insertSymbol(activeLine, symbol)
@@ -144,7 +158,7 @@ export default function TranscriptEditor({ transcript, columns, onChange, onSeek
 
       <TranscriptTable transcript={transcript} columns={columns} bounds={bounds} locked={locked} timeline={timeline} followTime={followTime}
         followSeekCount={followSeekCount}
-        selectedId={selectedId} onSelect={setSelectedId} onChangeLine={updateRow} onSplit={(row, position) => void textEditing.split(row, position)} onMove={moveLine}
+        selectedId={selectedId} tableRef={tableRef} onSelect={setSelectedId} onChangeLine={updateRow} onSplit={(row, position) => void textEditing.split(row, position)} onMove={moveLine}
         onStepAnchor={stepTimestamp} onSeek={onSeek} registerSpeech={textEditing.registerSpeechInput} />
     </section>
   )

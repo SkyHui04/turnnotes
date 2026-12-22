@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState, type RefObject } from 'react'
 import type { AnchorLimits } from '../../../model/anchors'
 import { playbackRows, visibleTranscriptRows } from '../../../model/timeline'
 import type { AnchorRow, EditTranscript, LineRow } from '../../../model/transcript'
@@ -17,6 +17,7 @@ type Props = {
   followTime?: number
   followSeekCount: number
   selectedId?: string
+  tableRef: RefObject<HTMLTableElement | null>
   onSelect: (id: string) => void
   onChangeLine: (row: LineRow) => void
   onSplit: (row: LineRow, position: number) => void
@@ -27,7 +28,7 @@ type Props = {
 }
 
 export default function TranscriptTable({ transcript: { rows, speakers }, columns, bounds, locked, timeline, followTime, followSeekCount,
-  selectedId, onSelect, onChangeLine, onSplit, onMove, onStepAnchor, onSeek, registerSpeech }: Props) {
+  selectedId, tableRef, onSelect, onChangeLine, onSplit, onMove, onStepAnchor, onSeek, registerSpeech }: Props) {
   const [draggedId, setDraggedId] = useState<string>()
   const [dropPosition, setDropPosition] = useState<DropPosition>()
   const tableViewport = useRef<HTMLDivElement>(null)
@@ -60,7 +61,7 @@ export default function TranscriptTable({ transcript: { rows, speakers }, column
 
   return (
     <div ref={tableViewport} className="max-h-[65vh] overflow-auto rounded-lg border border-slate-200">
-      <table className="transcript-table w-full text-left" data-dragging={(timeline && !!draggedId) || undefined}>
+      <table ref={tableRef} className="transcript-table w-full text-left select-text" data-dragging={(timeline && !!draggedId) || undefined}>
         <thead><tr>
           {timeline && <th scope="col" className="row-handles"><span className="sr-only">Row controls</span></th>}
           <th scope="col" className="speaker-column">Speaker</th><th scope="col">Segment content</th>
