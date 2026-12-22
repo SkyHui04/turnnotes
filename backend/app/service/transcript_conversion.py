@@ -3,7 +3,7 @@ import re
 from collections.abc import Iterator
 from html import escape
 from math import isfinite
-from typing import Literal
+from typing import Literal, cast
 from xml.etree import ElementTree as ET
 
 import pandas as pd
@@ -86,8 +86,9 @@ def _compile_pandas(transcript: Transcript, *, line_type: Literal["plain", "mark
     df = pd.DataFrame(rows, columns=["speaker", "line", "start", "end", *note_columns], dtype=object)
 
     if format_timestamp:
-        df["start"] = format_timestamp_df(df["start"])
-        df["end"] = format_timestamp_df(df["end"])
+        # The fixed boundary columns are unique; note columns are prefixed with "note:".
+        for column in ("start", "end"):
+            df[column] = format_timestamp_df(cast(pd.Series, df[column]))
 
     return df
 
