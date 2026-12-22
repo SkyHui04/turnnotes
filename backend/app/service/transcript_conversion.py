@@ -16,7 +16,7 @@ from app.service.transcript_markdown import (
     latex_cell,
     markdown_to_text,
 )
-from app.util.format import format_timestamp
+from app.util.format import format_timestamp, format_timestamp_df
 
 
 def _plain_line(segment: ContentSegment) -> str:
@@ -57,7 +57,7 @@ def compile_md(transcript: Transcript, *, include_timestamps: bool = False) -> s
     return "\n\n".join(paragraphs) + "\n" if paragraphs else ""
 
 
-def _compile_pandas(transcript: Transcript, *, line_type: Literal["plain", "markdown", "latex"]) -> pd.DataFrame:
+def _compile_pandas(transcript: Transcript, *, line_type: Literal["plain", "markdown", "latex"], format_timestamp: bool) -> pd.DataFrame:
     anchors = (segment.timestamp for segment in transcript.segments if segment.segment_type == "anchor")
     start, end = None, next(anchors, None)
     rows = []
@@ -83,11 +83,17 @@ def _compile_pandas(transcript: Transcript, *, line_type: Literal["plain", "mark
         rows.append({"speaker": _speaker_name(transcript, segment.speaker_id), "line": line,
                      "start": start, "end": end, **notes})
 
-    return pd.DataFrame(rows, columns=["speaker", "line", "start", "end", *note_columns], dtype=object)
+    df = pd.DataFrame(rows, columns=["speaker", "line", "start", "end", *note_columns], dtype=object)
+
+    if format_timestamp:
+        df["start"] = format_timestamp_df(df["start"])
+        df["end"] = format_timestamp_df(df["end"])
+
+    return df
 
 
 def compile_latex(transcript: Transcript) -> str:
-    df = _compile_pandas(transcript, line_type="latex")
+    df = _compile_pandas(transcript, line_type="latex", format_timestamp=True)
     for column in df.columns.drop("line"):
         df[column] = df[column].map(lambda value: latex_cell(str(value)), na_action="ignore")
     # A leading '[' or '*' in the first cell could be read as part of the previous row's \\.
@@ -97,7 +103,7 @@ def compile_latex(transcript: Transcript) -> str:
 
 
 def compile_csv(transcript: Transcript) -> str:
-    return _compile_pandas(transcript, line_type="plain").to_csv(index=False, lineterminator="\r\n")
+    return _compile_pandas(transcript, line_type="plain", format_timestamp=True).to_csv(index=False, lineterminator="\r\n")
 
 
 def _speaker_name(transcript: Transcript, speaker_id: str) -> str:
