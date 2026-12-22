@@ -49,7 +49,7 @@ export default function ContentCells({ row, index, speakers, columns, locked, se
         selected={selected} locked={locked} value={row.line} onChange={changeText}
         registerSpeech={(element) => { speech.current = element; registerSpeech(element) }}
         onKeyDown={(event) => {
-          wrapSegmentSelection(event, changeText)
+          wrapSegmentSelection(event.currentTarget, event.key, changeText, event)
           if (locked || event.key !== 'Enter' || event.shiftKey || event.nativeEvent.isComposing) return
           event.preventDefault()
           onSplit(event.currentTarget.selectionStart)

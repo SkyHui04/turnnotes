@@ -1,4 +1,4 @@
-import { Combine, Eraser, Keyboard, ListPlus, Scissors, Timer, Trash2, Type } from 'lucide-react'
+import { Combine, Copy, Eraser, Keyboard, ListPlus, Scissors, Timer, Trash2, Type } from 'lucide-react'
 import IconButton from '@/shared/ui/IconButton'
 
 type Props = {
@@ -17,11 +17,13 @@ type Props = {
   formatOpen: boolean
   onToggleSymbols: () => void
   onToggleFormat: () => void
+  canCopy: boolean
+  onCopy: () => void
 }
 
 export default function TranscriptToolbar({ locked, hasSelection, hasLineSelection, canCombine, onInsertLine,
   onInsertAnchor, onSplit, onCombine, onDelete, canErase, onErase, symbolsOpen, formatOpen,
-  onToggleSymbols, onToggleFormat }: Props) {
+  onToggleSymbols, onToggleFormat, canCopy, onCopy }: Props) {
   return (
     <fieldset className="toolbar row-actions" aria-label="Transcript row actions" disabled={locked}>
       <IconButton label="Insert line" onClick={onInsertLine}><ListPlus size={18} aria-hidden="true" /></IconButton>
@@ -42,6 +44,9 @@ export default function TranscriptToolbar({ locked, hasSelection, hasLineSelecti
       </IconButton>
       <IconButton label="Format segment" expanded={formatOpen} disabled={!hasLineSelection} onClick={onToggleFormat}>
         <Type size={18} aria-hidden="true" />
+      </IconButton>
+      <IconButton label="Copy table" disabled={!canCopy} onClick={onCopy}>
+        <Copy size={18} aria-hidden="true" />
       </IconButton>
     </fieldset>
   )

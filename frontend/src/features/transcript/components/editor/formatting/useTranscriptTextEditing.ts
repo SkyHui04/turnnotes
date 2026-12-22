@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef } from 'react'
 import type { EditRow, LineRow } from '../../../model/transcript'
 import { editSelection } from './editSelection'
+import { wrapSegmentSelection } from './wrapSegmentSelection'
 
 type Options = {
   rows: EditRow[]
@@ -57,7 +58,13 @@ export function useTranscriptTextEditing({ rows, selectedId, locked, updateRow, 
   function insertSymbol(row: LineRow, symbol: string) {
     if (locked) return
     const input = formatInput.current ?? speechInputs.current.get(row.id)
-    if (input) editSelection(input, symbol, (line) => updateRow({ ...row, line }))
+
+    if (!input || input.readOnly) return
+
+    const changeText = (line: string) => updateRow({ ...row, line })
+    if (!wrapSegmentSelection(input, symbol, changeText)) {
+      editSelection(input, symbol, changeText)
+    }
   }
 
   function wrapSelection(row: LineRow, open: string, close: string) {
