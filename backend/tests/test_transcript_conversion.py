@@ -58,12 +58,14 @@ def timed_transcript() -> Transcript:
 def test_compile_csv_preserves_content_rows_notes_and_quoted_text(timed_transcript: Transcript) -> None:
     rows = list(csv.DictReader(StringIO(compile_csv(timed_transcript))))
     assert rows == [
-        {"speaker": "Ana", "line": "hi <there> & all\n\nagain", "start": "1.25", "end": "2.0",
+        {"speaker": "Ana", "line": "hi <there> & all\n\nagain", "start": "00:00:01.250", "end": "00:00:02.000",
          "note:gesture": "wave, then point", "note:event": ""},
-        {"speaker": "B", "line": "yes", "start": "1.25", "end": "2.0",
+        {"speaker": "B", "line": "yes", "start": "00:00:01.250", "end": "00:00:02.000",
          "note:gesture": "", "note:event": '{"visible": true}'},
-        {"speaker": "", "line": " ", "start": "2.0", "end": "3.0", "note:gesture": "cut", "note:event": ""},
-        {"speaker": "", "line": "(.)", "start": "3.0", "end": "4.0", "note:gesture": "", "note:event": ""},
+        {"speaker": "", "line": " ", "start": "00:00:02.000", "end": "00:00:03.000",
+         "note:gesture": "cut", "note:event": ""},
+        {"speaker": "", "line": "(.)", "start": "00:00:03.000", "end": "00:00:04.000",
+         "note:gesture": "", "note:event": ""},
     ]
 
 
@@ -76,8 +78,8 @@ def test_compile_csv_leaves_missing_boundaries_blank_and_keeps_distinct_note_col
     ])
     assert list(csv.reader(StringIO(compile_csv(transcript)))) == [
         ["speaker", "line", "start", "end", "note:start", "note:note:start"],
-        ["", "before", "", "0.0", "null", ""],
-        ["", "**after**", "3.0", "", "", "café"],
+        ["", "before", "", "00:00:00.000", "null", ""],
+        ["", "**after**", "00:00:03.000", "", "", "café"],
     ]
     assert list(csv.reader(StringIO(compile_csv(Transcript(speakers={}, segments=[]))))) == [
         ["speaker", "line", "start", "end"],
@@ -95,7 +97,7 @@ def test_compile_latex_keeps_supported_formatting_and_escapes_literal_cells() ->
     latex = compile_latex(transcript)
     assert r"speaker & line & start & end & note:event\_name" in latex
     assert r"{A \& B} & \shortstack[l]{{\textbf{bold} \emph{italic} \underline{under} [↑] " in latex
-    assert r"\textless{}b\textgreater{}tag\textless{}/b\textgreater{}}\\{next}} & 1.25 & 2.0" in latex
+    assert r"\textless{}b\textgreater{}tag\textless{}/b\textgreater{}}\\{next}} & 00:00:01.250 & 00:00:02.000" in latex
     assert r'\{"observed": "50\%"\}' in latex
     assert r"*plain* \textless{}u\textgreater{}tag\textless{}/u\textgreater{} \textbackslash{}input\{x\}" in latex
     assert r"\#1" in latex
