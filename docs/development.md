@@ -16,7 +16,14 @@ npm test --workspace frontend
 npm run build
 ```
 
-Open the repository root in VS Code and install the recommended Ruff and Python extensions. Ruff shows lint diagnostics as you edit and applies safe fixes on save. Pyright runs separately in CI. CI also checks the generated schema, runs both test suites, and builds the frontend. The hosted workflow currently runs on macOS; the example transcription workflow has also been smoke-tested on Apple Silicon macOS.
+Open the repository root in VS Code and install the recommended Ruff and Python extensions. Ruff shows lint diagnostics as you edit and applies safe fixes on save. Pyright runs separately in CI. CI also checks the generated schema, runs the test suites, and builds the frontend. The hosted workflow currently runs on macOS; the example transcription workflow has also been smoke-tested on Apple Silicon macOS.
+
+The frontend browser tests use Playwright and start their own Vite server on port 5174. They run in CI and do not require the backend. From the repository root, install headless Chromium and run the tests with:
+
+```sh
+npm exec --workspace frontend -- playwright install --only-shell chromium
+npm run test:browser --workspace frontend
+```
 
 The backend tests use deterministic pronunciation data and mock speech inference. For branch coverage, run:
 

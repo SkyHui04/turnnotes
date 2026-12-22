@@ -74,6 +74,12 @@ jobs:
         if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
         run: npm test --workspace frontend
 
+      - name: Run frontend browser tests
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
+        run: |
+          npm exec --workspace frontend -- playwright install --only-shell chromium
+          npm run test:browser --workspace frontend
+
       - name: Type-check and build the frontend
         if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
         run: npm run build

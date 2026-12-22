@@ -8,6 +8,7 @@ __pycache__/
 .coverage
 node_modules/
 frontend/dist/
+frontend/test-results/
 data/
 .DS_Store
 .idea/

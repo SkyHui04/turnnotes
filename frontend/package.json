@@ -6,6 +6,7 @@
     "dev": "vite",
     "generate:types": "node scripts/generate-schema-types.mjs",
     "test": "node --experimental-strip-types --test",
+    "test:browser": "playwright test",
     "build": "tsc --noEmit && vite build"
   },
   "dependencies": {
@@ -17,6 +18,7 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.1",
     "@tailwindcss/vite": "^4.3.5",
     "@types/markdown-it": "^14.2.0",
     "@types/react": "^19.3.4",

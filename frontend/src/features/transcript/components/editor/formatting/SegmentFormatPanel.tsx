@@ -40,7 +40,7 @@ export default function SegmentFormatPanel({ row, rowNumber, locked, onChange, o
         <textarea aria-label="Selected segment text" ref={registerInput} rows={3} className="w-full"
           data-transcript-text-row={row.id}
           readOnly={locked} value={row.line} onChange={(event) => onChange(event.target.value)}
-          onKeyDown={(event) => wrapSegmentSelection(event, onChange)} />
+          onKeyDown={(event) => wrapSegmentSelection(event.currentTarget, event.key, onChange, event)} />
       </>}
     </section>
   )
