@@ -36,6 +36,8 @@ Turnnotes is a local workspace for linguists doing discourse or conversation ana
   * [![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)](https://www.python.org/)
   * [![FastAPI](https://img.shields.io/badge/FastAPI-007F73?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
 
+See the [architecture diagram](docs/development.md#architecture-diagram) for how the browser workspace and backend fit together.
+
 ## Getting started
 
 Install [Node.js](https://nodejs.org/) 22.12 or later and [uv](https://docs.astral.sh/uv/getting-started/installation/). Install [FFmpeg](https://ffmpeg.org/download.html) and add it to your PATH if you want to generate transcripts.
